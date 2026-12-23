@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пианино по цифрам</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>🎹 Пианино по цифрам</h1>
+      <p>Вставьте ссылку на песню — сайт послушает её и сделает туториал: какие клавиши нажимать, по номерам.</p>
+    </header>
+
+    <main>
+      <section class="card" id="step-link">
+        <h2><span class="num">1</span> Ссылка на песню</h2>
+        <form id="link-form" class="row">
+          <input id="link" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" />
+          <button type="submit">Открыть</button>
+        </form>
+        <p class="hint">Подходят YouTube, Spotify или прямая ссылка на mp3-файл.</p>
+        <div id="embed"></div>
+      </section>
+
+      <section class="card" id="step-audio">
+        <h2><span class="num">2</span> Дайте сайту послушать песню</h2>
+        <p class="hint">
+          Сайт не может сам скачать звук с YouTube или Spotify — сервисы это запрещают. Поэтому выберите один из способов:
+        </p>
+        <div class="ways">
+          <button id="btn-tab" class="way">
+            <b>🔊 Записать звук вкладки</b>
+            <span>Нажмите, выберите «Эта вкладка», включите «Поделиться звуком», потом запустите песню в плеере выше.</span>
+          </button>
+          <label class="way">
+            <b>📁 Загрузить файл</b>
+            <span>mp3, wav, m4a… если песня есть у вас на компьютере или телефоне.</span>
+            <input id="file" type="file" accept="audio/*,video/*" hidden />
+          </label>
+          <button id="btn-mic" class="way">
+            <b>🎤 Через микрофон</b>
+            <span>Включите песню рядом погромче.</span>
+          </button>
+          <button id="btn-demo" class="way">
+            <b>✨ Пример</b>
+            <span>«Ода к радости» — посмотреть, как это работает.</span>
+          </button>
+        </div>
+        <div id="rec" class="rec" hidden>
+          <span class="dot"></span> Идёт запись: <b id="rec-time">0:00</b>
+          <button id="btn-stop">Стоп — сделать туториал</button>
+        </div>
+        <div id="status" class="status" hidden>
+          <div class="bar"><div id="bar-fill"></div></div>
+          <span id="status-text"></span>
+        </div>
+        <p class="hint small">
+          Лучше всего получается на песнях, где мелодия хорошо слышна (фортепианные каверы, инструменталы). В песне с голосом и
+          барабанами сайт может ошибаться — это туториал-черновик.
+        </p>
+      </section>
+
+      <section class="card" id="step-result" hidden>
+        <h2><span class="num">3</span> Туториал</h2>
+        <input id="title" class="title" placeholder="Название песни" />
+
+        <div class="controls">
+          <label>Цифры:
+            <select id="mode">
+              <option value="keys">номера клавиш (1, 2, 3 … слева направо)</option>
+              <option value="doremi">до-ре-ми (1–7, точки — октава)</option>
+            </select>
+          </label>
+          <label>Тональность:
+            <span class="stepper">
+              <button id="tr-down" aria-label="ниже">−</button>
+              <b id="tr-val">0</b>
+              <button id="tr-up" aria-label="выше">+</button>
+            </span>
+            <button id="tr-white" class="link-btn">без чёрных клавиш</button>
+          </label>
+          <label>Сколько нот брать:
+            <input id="sens" type="range" min="0" max="1" step="0.05" value="0.5" />
+          </label>
+          <label>Скорость:
+            <select id="speed">
+              <option value="0.5">медленно</option>
+              <option value="0.75">чуть медленнее</option>
+              <option value="1" selected>как в песне</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="kb-wrap"><div id="keyboard" class="keyboard"></div></div>
+
+        <div class="actions">
+          <button id="play-all" class="primary">▶ Играть всё</button>
+          <button id="stop-all">■ Стоп</button>
+          <button id="copy">Скопировать текстом</button>
+          <button id="print">Распечатать</button>
+        </div>
+
+        <p class="hint">
+          Как читать: каждое число — клавиша. Играйте строчку слева направо. «—» после числа значит «подержать подольше».
+          Нажмите на число, чтобы услышать ноту, или ▶ у строчки.
+        </p>
+        <ol id="lines" class="lines"></ol>
+      </section>
+    </main>
+
+    <footer>Распознавание нот — Spotify Basic Pitch, работает прямо в браузере, звук никуда не отправляется.</footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
